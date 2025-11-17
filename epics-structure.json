@@ -1,0 +1,233 @@
+{
+  "project_name": "Website Relaunch TechnoMech",
+  "project_key": "WMRL",
+  "total_epics": 15,
+  "created_at": "2025-11-17",
+  "source_document": "Anforderungen/Website-Relaunch.md",
+  "phases": {
+    "phase_1_foundation": {
+      "name": "Phase 1: Foundation & Infrastructure",
+      "description": "Grundlegende Infrastruktur, CMS-Setup und Hosting",
+      "epic_count": 3
+    },
+    "phase_2_core": {
+      "name": "Phase 2: Core Development",
+      "description": "Kernfunktionalitäten, Module und Content-Migration",
+      "epic_count": 7
+    },
+    "phase_3_features": {
+      "name": "Phase 3: Advanced Features",
+      "description": "Erweiterte Features wie API-Integration, Suche und Produktkatalog",
+      "epic_count": 3
+    },
+    "phase_4_finalization": {
+      "name": "Phase 4: Testing, Training & Go-Live",
+      "description": "QA, Schulungen, Dokumentation und Go-Live",
+      "epic_count": 2
+    }
+  },
+  "epics": [
+    {
+      "epic_id": "EPIC-001",
+      "epic_name": "Hosting & Infrastruktur Setup",
+      "sanitized_folder_name": "epic-001-hosting-infrastruktur-setup",
+      "cluster_source": "cluster-12",
+      "description": "Aufbau der technischen Infrastruktur mit Staging/Prod-Umgebungen, SSL, Backups und Security",
+      "priority": "Critical",
+      "estimated_story_points": 21,
+      "estimated_stories": 7,
+      "dependencies": [],
+      "phase": "phase_1_foundation",
+      "labels": ["infrastructure", "hosting", "security", "devops"]
+    },
+    {
+      "epic_id": "EPIC-002",
+      "epic_name": "CMS Migration & FirstSpirit Setup",
+      "sanitized_folder_name": "epic-002-cms-migration-firstspirit-setup",
+      "cluster_source": "cluster-01",
+      "description": "Migration von Typo3 zu FirstSpirit CMS inkl. Basis-Konfiguration, Benutzer- und Rechteverwaltung",
+      "priority": "Critical",
+      "estimated_story_points": 34,
+      "estimated_stories": 10,
+      "dependencies": ["EPIC-001"],
+      "phase": "phase_1_foundation",
+      "labels": ["cms", "migration", "firstspirit", "setup"]
+    },
+    {
+      "epic_id": "EPIC-003",
+      "epic_name": "Mehrsprachigkeit & Internationalisierung",
+      "sanitized_folder_name": "epic-003-mehrsprachigkeit-internationalisierung",
+      "cluster_source": "cluster-11",
+      "description": "Vorbereitung der Infrastruktur für mehrsprachige Website (initial DE, später EN/FR)",
+      "priority": "High",
+      "estimated_story_points": 13,
+      "estimated_stories": 5,
+      "dependencies": ["EPIC-002"],
+      "phase": "phase_1_foundation",
+      "labels": ["i18n", "multilingual", "infrastructure"]
+    },
+    {
+      "epic_id": "EPIC-004",
+      "epic_name": "Redaktionelle Module & Templates",
+      "sanitized_folder_name": "epic-004-redaktionelle-module-templates",
+      "cluster_source": "cluster-02",
+      "description": "Entwicklung aller redaktionellen Content-Module (Text, Media, Strukturell, Interaktiv, Produkt)",
+      "priority": "Critical",
+      "estimated_story_points": 55,
+      "estimated_stories": 15,
+      "dependencies": ["EPIC-002"],
+      "phase": "phase_2_core",
+      "labels": ["cms", "templates", "modules", "content"]
+    },
+    {
+      "epic_id": "EPIC-005",
+      "epic_name": "Frontend & Design Implementation",
+      "sanitized_folder_name": "epic-005-frontend-design-implementation",
+      "cluster_source": "cluster-03",
+      "description": "Responsive Frontend-Entwicklung mit Performance-Optimierung und Barrierefreiheit",
+      "priority": "Critical",
+      "estimated_story_points": 34,
+      "estimated_stories": 10,
+      "dependencies": ["EPIC-004"],
+      "phase": "phase_2_core",
+      "labels": ["frontend", "responsive", "performance", "accessibility"]
+    },
+    {
+      "epic_id": "EPIC-006",
+      "epic_name": "Formulare & Interaktionen",
+      "sanitized_folder_name": "epic-006-formulare-interaktionen",
+      "cluster_source": "cluster-09",
+      "description": "Implementierung aller interaktiven Formulare mit Spam-Schutz und DSGVO-konformer Verarbeitung",
+      "priority": "High",
+      "estimated_story_points": 21,
+      "estimated_stories": 7,
+      "dependencies": ["EPIC-005"],
+      "phase": "phase_2_core",
+      "labels": ["forms", "interaction", "gdpr", "spam-protection"]
+    },
+    {
+      "epic_id": "EPIC-007",
+      "epic_name": "News & Blog System",
+      "sanitized_folder_name": "epic-007-news-blog-system",
+      "cluster_source": "cluster-10",
+      "description": "News-/Blog-System mit Kategorisierung, Filterung und Social-Media-Integration",
+      "priority": "Medium",
+      "estimated_story_points": 13,
+      "estimated_stories": 5,
+      "dependencies": ["EPIC-004"],
+      "phase": "phase_2_core",
+      "labels": ["news", "blog", "content", "social-media"]
+    },
+    {
+      "epic_id": "EPIC-008",
+      "epic_name": "SEO & Marketing Integration",
+      "sanitized_folder_name": "epic-008-seo-marketing-integration",
+      "cluster_source": "cluster-07",
+      "description": "On-Page SEO, strukturierte Daten, Analytics-Integration und DSGVO-konforme Tracking-Lösung",
+      "priority": "High",
+      "estimated_story_points": 21,
+      "estimated_stories": 8,
+      "dependencies": ["EPIC-005"],
+      "phase": "phase_2_core",
+      "labels": ["seo", "analytics", "marketing", "tracking", "gdpr"]
+    },
+    {
+      "epic_id": "EPIC-009",
+      "epic_name": "Content Migration",
+      "sanitized_folder_name": "epic-009-content-migration",
+      "cluster_source": "cluster-06",
+      "description": "Migration aller Inhalte von Typo3 zu FirstSpirit (200-250 Seiten, Assets) mit QS und Redirects",
+      "priority": "Critical",
+      "estimated_story_points": 55,
+      "estimated_stories": 12,
+      "dependencies": ["EPIC-004", "EPIC-007"],
+      "phase": "phase_2_core",
+      "labels": ["migration", "content", "quality-assurance", "redirects"]
+    },
+    {
+      "epic_id": "EPIC-010",
+      "epic_name": "Produktkatalog & Features",
+      "sanitized_folder_name": "epic-010-produktkatalog-features",
+      "cluster_source": "cluster-08",
+      "description": "Hierarchischer Produktkatalog mit Filterfunktionen und Produktdetailseiten",
+      "priority": "Critical",
+      "estimated_story_points": 34,
+      "estimated_stories": 9,
+      "dependencies": ["EPIC-004"],
+      "phase": "phase_2_core",
+      "labels": ["product-catalog", "filtering", "products"]
+    },
+    {
+      "epic_id": "EPIC-011",
+      "epic_name": "API-Integration Produktdaten",
+      "sanitized_folder_name": "epic-011-api-integration-produktdaten",
+      "cluster_source": "cluster-05",
+      "description": "REST-API Integration zu PIM/ERP mit Zusammenführung technischer und redaktioneller Daten",
+      "priority": "High",
+      "estimated_story_points": 34,
+      "estimated_stories": 9,
+      "dependencies": ["EPIC-010"],
+      "phase": "phase_3_features",
+      "labels": ["api", "integration", "pim", "erp", "products"]
+    },
+    {
+      "epic_id": "EPIC-012",
+      "epic_name": "Volltextsuche",
+      "sanitized_folder_name": "epic-012-volltextsuche",
+      "cluster_source": "cluster-04",
+      "description": "Intelligente Volltextsuche mit Elasticsearch/Solr, Auto-Suggest und facettierter Filterung",
+      "priority": "High",
+      "estimated_story_points": 34,
+      "estimated_stories": 8,
+      "dependencies": ["EPIC-009", "EPIC-010"],
+      "phase": "phase_3_features",
+      "labels": ["search", "elasticsearch", "auto-suggest", "filtering"]
+    },
+    {
+      "epic_id": "EPIC-013",
+      "epic_name": "Testing & Quality Assurance",
+      "sanitized_folder_name": "epic-013-testing-quality-assurance",
+      "cluster_source": "cluster-13",
+      "description": "Umfassende Test-Suite: Functional, Performance, Security, SEO, Accessibility und UAT",
+      "priority": "Critical",
+      "estimated_story_points": 34,
+      "estimated_stories": 10,
+      "dependencies": ["EPIC-005", "EPIC-006", "EPIC-009", "EPIC-010", "EPIC-011", "EPIC-012"],
+      "phase": "phase_4_finalization",
+      "labels": ["testing", "qa", "security", "performance", "accessibility"]
+    },
+    {
+      "epic_id": "EPIC-014",
+      "epic_name": "Schulung & Dokumentation",
+      "sanitized_folder_name": "epic-014-schulung-dokumentation",
+      "cluster_source": "cluster-14",
+      "description": "Redaktions- und Admin-Schulungen sowie technische und redaktionelle Dokumentation",
+      "priority": "High",
+      "estimated_story_points": 21,
+      "estimated_stories": 7,
+      "dependencies": ["EPIC-013"],
+      "phase": "phase_4_finalization",
+      "labels": ["training", "documentation", "knowledge-transfer"]
+    },
+    {
+      "epic_id": "EPIC-015",
+      "epic_name": "Go-Live & Support",
+      "sanitized_folder_name": "epic-015-go-live-support",
+      "cluster_source": "cluster-15",
+      "description": "Go-Live Support, Monitoring und Gewährleistung (12 Monate)",
+      "priority": "Critical",
+      "estimated_story_points": 13,
+      "estimated_stories": 5,
+      "dependencies": ["EPIC-013", "EPIC-014"],
+      "phase": "phase_4_finalization",
+      "labels": ["go-live", "support", "monitoring", "warranty"]
+    }
+  ],
+  "summary": {
+    "total_story_points": 437,
+    "total_stories": 127,
+    "critical_epics": 8,
+    "high_epics": 5,
+    "medium_epics": 2
+  }
+}
