@@ -1,0 +1,297 @@
+{
+  "document_path": "Anforderungen/Website-Relaunch.md",
+  "analyzed_at": "2025-11-17",
+  "total_sections": 12,
+  "clusters": [
+    {
+      "cluster_id": "cluster-01",
+      "cluster_name": "CMS-Migration & Setup",
+      "description": "Migration von Typo3 zu FirstSpirit CMS mit allen Basis-Konfigurationen, Benutzer- und Rechteverwaltung sowie Multi-Site-Vorbereitung",
+      "related_sections": [
+        "2. Content Management System",
+        "2.1 CMS-Migration",
+        "2.2 FirstSpirit Anforderungen"
+      ],
+      "estimated_complexity": "hoch",
+      "key_requirements": [
+        "Migration von Typo3 zu FirstSpirit CMS",
+        "Multi-Site-Fähigkeit für zukünftige Länderseiten",
+        "Workflow-Management für Content-Freigaben",
+        "Versionierung und Rollback-Funktionen",
+        "Media-Management mit Asset-Bibliothek",
+        "Benutzer- und Rechteverwaltung (3 Rollen: Administrator, Redakteur, Autor)"
+      ]
+    },
+    {
+      "cluster_id": "cluster-02",
+      "cluster_name": "Redaktionelle Module & Templates",
+      "description": "Entwicklung aller redaktionellen Content-Module für FirstSpirit (Text, Media, Strukturell, Interaktiv, Produkt)",
+      "related_sections": [
+        "2.3 Redaktionelle Module",
+        "2.3.1 Text-Module",
+        "2.3.2 Media-Module",
+        "2.3.3 Strukturelle Module",
+        "2.3.4 Interaktive Module",
+        "2.3.5 Produkt-Module"
+      ],
+      "estimated_complexity": "sehr hoch",
+      "key_requirements": [
+        "Text-Module (Rich Text, Textbild, Zitat)",
+        "Media-Module (Bildergalerie, Video, Download-Center)",
+        "Strukturelle Module (Hero-Banner, CTA, Accordion, Tabs, Spalten)",
+        "Interaktive Module (Kontaktformular, Teaser-Grid, Standortkarte)",
+        "Produkt-Module (Produktteaser, Produktvergleich, Technische Daten-Tabelle)"
+      ]
+    },
+    {
+      "cluster_id": "cluster-03",
+      "cluster_name": "Frontend & Design-Umsetzung",
+      "description": "Responsive Frontend-Entwicklung mit Performance-Optimierung und Barrierefreiheit",
+      "related_sections": [
+        "1. Design und Frontend",
+        "1.1 Design-Vorgaben",
+        "1.2 Performance-Anforderungen",
+        "1.3 Barrierefreiheit"
+      ],
+      "estimated_complexity": "hoch",
+      "key_requirements": [
+        "Responsives Design für 4 Breakpoints (Mobile, Tablet, Desktop, Large Desktop)",
+        "Browser-Kompatibilität (Chrome, Firefox, Safari, Edge - aktuelle + 2 Versionen)",
+        "Page Speed Score min. 90/100 Desktop, 80/100 Mobile",
+        "Time to Interactive max. 3,5 Sekunden",
+        "Lazy Loading für Bilder/Videos",
+        "WCAG 2.1 Level AA Konformität",
+        "Semantisches HTML5, Keyboard-Navigation, Screen Reader"
+      ]
+    },
+    {
+      "cluster_id": "cluster-04",
+      "cluster_name": "Volltextsuche",
+      "description": "Implementierung einer intelligenten Volltextsuche mit Elasticsearch/Solr, Auto-Suggest und facettierter Filterung",
+      "related_sections": [
+        "3.1 Volltextsuche"
+      ],
+      "estimated_complexity": "hoch",
+      "key_requirements": [
+        "Durchsuchung aller Website-Inhalte (Seiten, News, Produkte, Downloads)",
+        "Auto-Suggest mit intelligenten Suchvorschlägen",
+        "Facettierte Suche (Inhaltstyp, Produktkategorie, Datum)",
+        "Relevanz-basiertes Ranking",
+        "Highlighting von Suchbegriffen",
+        "Meinten Sie-Funktion bei Tippfehlern",
+        "Such-Engine: Elasticsearch oder Solr",
+        "Performance: < 200ms Antwortzeit",
+        "Statistik-Dashboard für Suchbegriffe"
+      ]
+    },
+    {
+      "cluster_id": "cluster-05",
+      "cluster_name": "API-Integration Produktdaten",
+      "description": "Integration der REST-API für technische Produktdaten aus externem PIM/ERP-System mit Zusammenführung von CMS-Inhalten",
+      "related_sections": [
+        "3.2 API-Integration für Produktdetailseiten"
+      ],
+      "estimated_complexity": "sehr hoch",
+      "key_requirements": [
+        "REST-API Integration zu PIM/ERP (SAP oder vergleichbar)",
+        "Echtzeit/Near-Realtime Datenabruf (max. 1h Cache)",
+        "Zusammenführung technischer Daten + redaktioneller CMS-Inhalte",
+        "Fehlerbehandlung bei API-Ausfall",
+        "API-Authentifizierung (OAuth 2.0 oder API-Key)",
+        "Logging für Monitoring",
+        "Admin-Interface zur API-Überwachung"
+      ]
+    },
+    {
+      "cluster_id": "cluster-06",
+      "cluster_name": "Content-Migration",
+      "description": "Migration aller Inhalte von Typo3 zu FirstSpirit mit Qualitätssicherung und Redirect-Konzept",
+      "related_sections": [
+        "4. Content-Migration",
+        "4.1 Umfang",
+        "4.2 Migrations-Prozess",
+        "4.3 Content-Aufbereitung"
+      ],
+      "estimated_complexity": "sehr hoch",
+      "key_requirements": [
+        "Migration von ca. 200-250 Seiten",
+        "50-80 Produktseiten",
+        "100-150 News-Artikel",
+        "500-800 Medien-Assets",
+        "20-30 Downloads",
+        "Migrations-Konzept mit Mapping-Strategie",
+        "Automatisierte Migration + manuelle QS",
+        "301-Redirects für alle alten URLs",
+        "Content-Aufbereitung und Optimierung",
+        "Test-Migration auf Staging"
+      ]
+    },
+    {
+      "cluster_id": "cluster-07",
+      "cluster_name": "SEO & Marketing-Integration",
+      "description": "On-Page SEO, strukturierte Daten, Analytics-Integration und DSGVO-konforme Tracking-Lösung",
+      "related_sections": [
+        "5. SEO und Marketing",
+        "5.1 On-Page SEO",
+        "5.2 Analytics und Tracking"
+      ],
+      "estimated_complexity": "mittel",
+      "key_requirements": [
+        "Saubere URL-Struktur (sprechende URLs)",
+        "Editierbare Meta-Tags pro Seite",
+        "Strukturierte Daten (Schema.org) für Produkte/Organisation",
+        "XML-Sitemap (automatisch)",
+        "Robots.txt, Open Graph, Twitter Card",
+        "Google Analytics 4 oder Matomo",
+        "DSGVO-konforme Cookie-Consent-Lösung",
+        "Event-Tracking und Conversion-Tracking"
+      ]
+    },
+    {
+      "cluster_id": "cluster-08",
+      "cluster_name": "Produktkatalog & Funktionen",
+      "description": "Hierarchischer Produktkatalog mit Filterfunktionen, Produktdetailseiten und API-Integration",
+      "related_sections": [
+        "6.4 Produktkatalog"
+      ],
+      "estimated_complexity": "hoch",
+      "key_requirements": [
+        "Hierarchische Produktkategorien (3-4 Ebenen)",
+        "Produktübersichtsseiten mit Filtern",
+        "Produktdetailseiten mit Bildergalerie",
+        "Technische Daten (API-gestützt)",
+        "Downloads (Datenblätter, Handbücher)",
+        "Anfrage-Formular",
+        "Ähnliche Produkte"
+      ]
+    },
+    {
+      "cluster_id": "cluster-09",
+      "cluster_name": "Formulare & Interaktionen",
+      "description": "Alle interaktiven Formulare mit Spam-Schutz, Validierung und DSGVO-konformer Verarbeitung",
+      "related_sections": [
+        "6.2 Formulare"
+      ],
+      "estimated_complexity": "mittel",
+      "key_requirements": [
+        "Kontaktformular (allgemein)",
+        "Produktanfrage-Formular",
+        "Newsletter-Anmeldung",
+        "Karriere-Bewerbungsformular",
+        "Spam-Schutz (reCAPTCHA)",
+        "E-Mail-Benachrichtigung",
+        "Bestätigungs-E-Mail",
+        "DSGVO-konforme Datenspeicherung"
+      ]
+    },
+    {
+      "cluster_id": "cluster-10",
+      "cluster_name": "News/Blog-Bereich",
+      "description": "News-/Blog-System mit Kategorisierung, Filterung und Social-Media-Integration",
+      "related_sections": [
+        "6.3 News/Blog-Bereich"
+      ],
+      "estimated_complexity": "mittel",
+      "key_requirements": [
+        "Chronologische Auflistung von News-Artikeln",
+        "Kategorisierung und Verschlagwortung",
+        "Filtermöglichkeiten (Kategorie, Jahr)",
+        "Social Media Teilen-Funktionen",
+        "RSS-Feed"
+      ]
+    },
+    {
+      "cluster_id": "cluster-11",
+      "cluster_name": "Mehrsprachigkeit",
+      "description": "Infrastruktur-Vorbereitung für mehrsprachige Website (initial Deutsch, später Englisch/Französisch)",
+      "related_sections": [
+        "6.1 Mehrsprachigkeit"
+      ],
+      "estimated_complexity": "mittel",
+      "key_requirements": [
+        "Vorbereitung der Infrastruktur für Spracherweiterungen",
+        "Initial: Deutsch",
+        "Geplant Phase 2: Englisch, Französisch"
+      ]
+    },
+    {
+      "cluster_id": "cluster-12",
+      "cluster_name": "Hosting & Infrastruktur",
+      "description": "Hosting-Setup mit Staging/Produktion, SSL, Backups, Security und DSGVO-Konformität",
+      "related_sections": [
+        "3.3 Hosting und Infrastruktur"
+      ],
+      "estimated_complexity": "mittel",
+      "key_requirements": [
+        "Staging- und Produktionsumgebung",
+        "SSL-Zertifikat (TLS 1.2+)",
+        "Tägliche Backups (30 Tage Aufbewahrung)",
+        "99,5% Verfügbarkeit SLA",
+        "DDoS-Schutz und Web Application Firewall",
+        "DSGVO-konforme Datenverarbeitung (Server-Standort EU)"
+      ]
+    },
+    {
+      "cluster_id": "cluster-13",
+      "cluster_name": "Testing & Qualitätssicherung",
+      "description": "Umfassende Test-Suite inkl. Functional, Performance, Security, SEO und Accessibility Testing",
+      "related_sections": [
+        "7. Qualitätssicherung und Testing",
+        "7.1 Test-Umfang",
+        "7.2 Abnahme"
+      ],
+      "estimated_complexity": "hoch",
+      "key_requirements": [
+        "Funktionales Testing aller Module/Formulare",
+        "Cross-Browser Testing",
+        "Responsive Testing auf verschiedenen Geräten",
+        "Performance Testing (Ladezeiten, Stress-Tests)",
+        "Security Testing (Penetration Testing)",
+        "SEO-Audit",
+        "Barrierefreiheits-Test (WCAG 2.1 AA)",
+        "User Acceptance Testing (2 Wochen)",
+        "Bug-Fixing basierend auf UAT"
+      ]
+    },
+    {
+      "cluster_id": "cluster-14",
+      "cluster_name": "Schulung & Dokumentation",
+      "description": "Redaktions- und Administrator-Schulungen sowie umfassende technische und redaktionelle Dokumentation",
+      "related_sections": [
+        "8. Schulung und Dokumentation",
+        "8.1 Redaktionsschulung",
+        "8.2 Administrator-Schulung",
+        "8.3 Dokumentation"
+      ],
+      "estimated_complexity": "mittel",
+      "key_requirements": [
+        "Redaktionsschulung für 5-8 Personen (2x4h)",
+        "Administrator-Schulung für 2 Personen (1x4h)",
+        "Schulungsunterlagen und Video-Tutorials",
+        "Technische Dokumentation",
+        "Redaktionshandbuch",
+        "Administrator-Handbuch",
+        "Style-Guide"
+      ]
+    },
+    {
+      "cluster_id": "cluster-15",
+      "cluster_name": "Wartung & Support",
+      "description": "Go-Live Support, Gewährleistung und optionaler Wartungsvertrag",
+      "related_sections": [
+        "9. Wartung und Support",
+        "9.1 Go-Live Support",
+        "9.2 Gewährleistung",
+        "9.3 Wartungsvertrag"
+      ],
+      "estimated_complexity": "niedrig",
+      "key_requirements": [
+        "Support am Go-Live Tag (8h)",
+        "Monitoring erste 4 Wochen nach Go-Live",
+        "12 Monate Gewährleistung",
+        "Bug-Fixing in Gewährleistungszeit",
+        "Optional: Wartungsvertrag mit Updates, Security-Patches, Monitoring"
+      ]
+    }
+  ]
+}
