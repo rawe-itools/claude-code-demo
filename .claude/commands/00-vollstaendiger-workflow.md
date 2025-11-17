@@ -35,27 +35,84 @@ Dieser Workflow führt folgende Schritte aus:
 5️⃣  Stories generieren (parallel mit Subagents)
 6️⃣  Validierung durchführen (parallel mit Subagents)
 
-Geschätzte Dauer: 20-30 Minuten
+Geschätzte Dauer: 20-30 Minuten (interaktiv) | 15-20 Minuten (automatisch)
 Performance-Gewinn durch Parallelität: ~85%
-
-Möchten Sie fortfahren? (ja/nein)
 ```
 
-Warte auf User-Bestätigung.
+### Workflow-Modus wählen
+
+Frage den User:
+```
+⚙️  WORKFLOW-MODUS WÄHLEN
+========================
+
+Wie möchten Sie den Workflow ausführen?
+
+1️⃣  INTERAKTIV (empfohlen)
+   ✅ Rückfragen an kritischen Punkten
+   ✅ Review und Bestätigung nach jedem Schritt
+   ✅ Volle Kontrolle über den Prozess
+   ✅ Anpassungen jederzeit möglich
+   📊 Geschätzte Dauer: 20-30 Minuten
+
+2️⃣  YOLO-MODUS (automatisch)
+   🚀 Keine Unterbrechungen
+   🚀 Durchlauf ohne Rückfragen
+   🚀 Nutzt sinnvolle Standardwerte
+   🚀 Maximale Geschwindigkeit
+   ⚠️  Keine Zwischenreviews
+   📊 Geschätzte Dauer: 15-20 Minuten
+
+Empfehlung: Interaktiv für erste Nutzung, YOLO für wiederkehrende Prozesse
+
+Ihre Wahl: (1/2 oder interaktiv/yolo)
+```
+
+Speichere die Wahl in Variable: `workflow_mode = "interactive"` oder `"yolo"`
+
+### Standard-Konfiguration für YOLO-Modus
+
+Falls YOLO-Modus gewählt, zeige Defaults:
+```
+🚀 YOLO-MODUS AKTIVIERT
+=======================
+
+Folgende Standardwerte werden verwendet:
+
+📁 Anforderungsdokument: Anforderungen/Website-Relaunch.md
+💼 Angebots-Snippets: Ja (werden erstellt)
+📝 Story-Generierung: Parallel (Option 1)
+🔧 Alle Defaults akzeptiert, keine Reviews zwischendurch
+
+⚠️  HINWEIS:
+Der Workflow läuft ohne Unterbrechung durch.
+Sie können jederzeit Ctrl+C drücken zum Abbrechen.
+
+Fortfahren? (ja/nein)
+```
+
+Warte auf finale Bestätigung auch im YOLO-Modus.
 
 ---
 
 ### Schritt 1: Anforderungsdokument analysieren
 
-**User-Interaktion:**
+**Ankündigung:**
 ```
 📋 Schritt 1/6: Anforderungsdokument analysieren
 ```
 
+**INTERAKTIV-Modus:**
 Frage den User nach dem Pfad zum Anforderungsdokument:
 ```
 Bitte geben Sie den Pfad zum Anforderungsdokument an:
 (Standard: Anforderungen/Website-Relaunch.md)
+```
+
+**YOLO-Modus:**
+Nutze Standardpfad ohne zu fragen: `Anforderungen/Website-Relaunch.md`
+```
+📁 Nutze Standard: Anforderungen/Website-Relaunch.md
 ```
 
 **Ausführung:**
@@ -67,13 +124,15 @@ SlashCommand: /01-analysiere-anforderungsdokument
 **Nach Abschluss:**
 - Validiere dass `epics-clusters.json` erstellt wurde
 - Zeige Zusammenfassung der gefundenen Cluster
-- Warte auf User-Bestätigung zum Fortfahren
+
+**INTERAKTIV-Modus:** Warte auf User-Bestätigung zum Fortfahren
+**YOLO-Modus:** Fahre automatisch fort nach 2 Sekunden Pause
 
 ---
 
 ### Schritt 2: Epic-Struktur erstellen
 
-**User-Interaktion:**
+**Ankündigung:**
 ```
 📊 Schritt 2/6: Epic-Struktur erstellen
 
@@ -89,31 +148,54 @@ SlashCommand: /02-erstelle-epic-struktur
 **Nach Abschluss:**
 - Validiere dass `epics-structure.json` erstellt wurde
 - Zeige Epic-Übersicht (Tabelle)
+
+**INTERAKTIV-Modus:**
 - **WICHTIG:** Warte auf User-Review und Bestätigung
-  - User kann Epic-Struktur anpassen
-  - Erst nach Bestätigung weitermachen
+- User kann Epic-Struktur anpassen
+- Erst nach Bestätigung weitermachen
+```
+Epic-Struktur bestätigen? (ja/anpassen/abbrechen)
+```
+
+**YOLO-Modus:**
+- Zeige Epic-Übersicht kurz an
+- Akzeptiere Struktur automatisch
+```
+✅ Epic-Struktur automatisch akzeptiert (YOLO-Modus)
+```
+- Fahre nach 3 Sekunden fort
 
 ---
 
 ### Schritt 3: Angebots-Snippets erstellen (Optional)
 
-**User-Interaktion:**
+**Ankündigung:**
 ```
 💼 Schritt 3/6: Angebots-Snippets erstellen
+```
 
+**INTERAKTIV-Modus:**
+Frage den User:
+```
 Möchten Sie kommerzielle Angebots-Snippets erstellen?
 Dies ist hilfreich für die Angebotserstellung an Kunden.
 
 (ja/nein/später)
 ```
 
-**Bei "ja":**
+**YOLO-Modus:**
+Erstelle automatisch Angebots-Snippets:
+```
+💼 Erstelle Angebots-Snippets (Standard im YOLO-Modus)
+```
+
+**Bei Ja (oder YOLO):**
 Nutze das SlashCommand-Tool:
 ```
 SlashCommand: /03-erstelle-angebots-snippets
 ```
 
-**Bei "nein" oder "später":**
+**Bei "nein" oder "später" (nur INTERAKTIV):**
 - Überspringe diesen Schritt
 - Notiere dass Snippets später mit `/03-erstelle-angebots-snippets` erstellt werden können
 
@@ -121,11 +203,14 @@ SlashCommand: /03-erstelle-angebots-snippets
 - Validiere dass `angebots-snippets.md` erstellt wurde (falls ja)
 - Kurze Zusammenfassung
 
+**INTERAKTIV-Modus:** Warte auf Bestätigung
+**YOLO-Modus:** Fahre automatisch fort
+
 ---
 
 ### Schritt 4: Epics generieren (Parallel)
 
-**User-Interaktion:**
+**Ankündigung:**
 ```
 🎯 Schritt 4/6: Epics generieren
 
@@ -151,18 +236,24 @@ SlashCommand: /04-generiere-epics
   ⚡ Parallelität genutzt: {epic_count} Epics gleichzeitig
   ```
 - Bei Fehlern: Liste fehlgeschlagene Epics auf
-- Warte auf User-Bestätigung zum Fortfahren
+
+**INTERAKTIV-Modus:** Warte auf User-Bestätigung zum Fortfahren
+**YOLO-Modus:** Fahre automatisch fort nach 2 Sekunden
 
 ---
 
 ### Schritt 5: Stories generieren (Parallel)
 
-**User-Interaktion:**
+**Ankündigung:**
 ```
 📝 Schritt 5/6: Stories generieren
 
 Stories werden nun für alle Epics generiert.
+```
 
+**INTERAKTIV-Modus:**
+Frage nach Workflow-Option:
+```
 Workflow-Option wählen:
 1. Parallel (alle Epics auf einmal) - EMPFOHLEN für maximale Performance
 2. Sequenziell (Epic für Epic mit Review)
@@ -170,19 +261,11 @@ Workflow-Option wählen:
 Ihre Wahl: (1/2)
 ```
 
-**Bei Option 1 (Parallel):**
+**YOLO-Modus:**
+Nutze automatisch Option 1 (Parallel):
 ```
-Alle Story-Planungen werden erstellt und zur Review vorgelegt.
-Nach Ihrer Bestätigung werden alle Stories parallel mit Subagents generiert.
-
+📝 Nutze parallele Story-Generierung (Option 1 - Standard im YOLO-Modus)
 Geschätzte Dauer: ~5-8 Minuten
-```
-
-**Bei Option 2 (Sequenziell):**
-```
-Jedes Epic wird einzeln verarbeitet mit Review-Möglichkeit.
-
-Geschätzte Dauer: ~15-25 Minuten
 ```
 
 **Ausführung:**
@@ -202,13 +285,15 @@ SlashCommand: /05-generiere-stories
   ⚡ Performance-Gewinn: {savings}%
   ```
 - Liste eventuell fehlende Stories auf
-- Warte auf User-Bestätigung zum Fortfahren
+
+**INTERAKTIV-Modus:** Warte auf User-Bestätigung zum Fortfahren
+**YOLO-Modus:** Fahre automatisch fort nach 2 Sekunden
 
 ---
 
 ### Schritt 6: Validierung durchführen (Parallel)
 
-**User-Interaktion:**
+**Ankündigung:**
 ```
 🔍 Schritt 6/6: Validierung durchführen
 
@@ -238,6 +323,26 @@ SlashCommand: /06-validiere-epics-und-stories
 
   🚨 Halluzinationen gefunden: {hallucination_count}
   ```
+
+**INTERAKTIV-Modus:**
+Bei Warnings/Failures:
+```
+Möchten Sie:
+1. Trotzdem fortfahren
+2. Betroffene Epics/Stories überarbeiten
+3. Workflow beenden
+
+Ihre Wahl: (1/2/3)
+```
+
+**YOLO-Modus:**
+- Zeige Validierung an
+- Bei Warnings: Automatisch fortfahren mit Hinweis
+- Bei Failures: Zeige Warnung aber fahre fort (User kann später korrigieren)
+```
+⚠️  Validierungs-Issues gefunden - siehe VALIDATION_SUMMARY.md
+🚀 YOLO-Modus: Fahre trotzdem fort
+```
 
 ---
 
@@ -371,35 +476,6 @@ Geschätzte Restzeit: ~12 Minuten
 Gesamt-Fortschritt: 35%
 ```
 
----
-
-## Qualitätskriterien
-
-Ein erfolgreicher Workflow-Durchlauf bedeutet:
-- ✅ Alle 6 Schritte durchgeführt (oder bewusst übersprungen)
-- ✅ Alle erforderlichen Artefakte erstellt
-- ✅ Validierung mit Status PASSED oder nur Low/Medium Warnings
-- ✅ Keine kritischen Halluzinationen
-- ✅ User wurde an relevanten Punkten einbezogen
-- ✅ Performance-Metriken wurden angezeigt
-
----
-
-## Wichtige Hinweise
-
-### User-Interaktion ist essentiell
-- Nach Schritt 2 (Epic-Struktur): **User-Review erforderlich**
-- Nach Schritt 5 (Stories): **User-Review der Story-Planungen**
-- Bei Validierungs-Issues: **User-Entscheidung über nächste Schritte**
-
-### Keine vollautomatische Ausführung
-Auch wenn dieser Command alle Schritte orchestriert, werden an kritischen Punkten User-Eingaben benötigt.
-
-### Flexibilität bewahren
-User kann jederzeit:
-- Einzelne Schritte überspringen
-- Zur manuellen Ausführung wechseln
-- Workflow anpassen
 
 ---
 
@@ -409,7 +485,3 @@ User kann jederzeit:
 - Workflow-Log (optional): `workflow-execution.log`
 - Performance-Report: Gesamt-Timing und Einsparungen durch Parallelität
 
----
-
-**Version:** 1.0
-**Letzte Aktualisierung:** November 2025
