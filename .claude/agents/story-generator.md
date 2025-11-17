@@ -3,6 +3,7 @@ name: story-generator
 description: Generates complete User Story markdown files with frontmatter for a specific epic. You receive epic metadata, story plan, requirements document path, and story template path to create full story.md files.
 tools: Read, Write, Grep
 model: sonnet
+color: green
 ---
 
 # Story Generator Subagent

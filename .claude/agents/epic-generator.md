@@ -3,6 +3,7 @@ name: epic-generator
 description: Generates a complete Epic markdown file with frontmatter from epic metadata and requirements document. you receive epic metadata and relevant sections from the requirements document to create a full epic.md file.
 tools: Read, Write, Grep
 model: sonnet
+color: purple
 ---
 
 # Epic Generator Subagent

@@ -3,6 +3,7 @@ name: validator
 description: Validates epics and stories against requirements to detect hallucinations and ensure quality. Inputs are epic folder path, requirements document path, and epic metadata.
 tools: Read, Grep
 model: sonnet
+color: yellow
 ---
 
 # Validator Subagent
