@@ -10,49 +10,77 @@ Erstelle detaillierte User Stories basierend auf einem spezifischen Epic und spe
 - Original-Anforderungsdokument ist verfügbar
 
 ## Kontext-Engineering
-**KRITISCH - Story-für-Story Vorgehen:**
-1. User wählt EIN Epic aus
-2. Lies NUR das entsprechende `epic.md`
-3. Lies NUR die relevanten Abschnitte aus dem Anforderungsdokument
-4. Generiere Stories einzeln oder in kleinen Batches (3-5 Stories)
-5. NICHT alle Stories auf einmal bei großen Epics
+**PARALLELE VERARBEITUNG mit Subagents:**
+- Nutze den `story-generator` Subagent für JEDES Epic
+- Kann parallel für MEHRERE Epics ausgeführt werden
+- Jeder Subagent generiert ALLE Stories für sein Epic
+- Maximale Performance durch Parallelität
+
+## Workflow-Optionen
+
+**Option A: Sequenziell (Epic für Epic)**
+- User wählt ein Epic aus
+- Story-Planung wird erstellt und reviewed
+- Subagent generiert alle Stories für dieses Epic
+- Wiederholen für nächstes Epic
+
+**Option B: Parallel (Alle Epics)**
+- Story-Planung für ALLE Epics erstellen
+- User-Review aller Planungen
+- ALLE story-generator Subagents PARALLEL starten
+- Alle Stories für alle Epics in einem Durchgang
 
 ## Aufgabe
 
-1. **Epic-Auswahl**
-   - Liste verfügbare Epics auf (aus `epics/` Ordner)
-   - User wählt Epic aus ODER gibt Epic-ID an
-   - Validiere dass Epic existiert
+### 1. Epic-Auswahl
 
-2. **Epic-Analyse**
-   - Lies `epic.md` des gewählten Epics
+a) **Liste verfügbare Epics**
+   - Scanne `epics/` Verzeichnis
+   - Zeige alle Epics mit Status:
+     ```
+     Verfügbare Epics:
+     1. ✅ EPIC-001 - CMS Migration (epic.md vorhanden)
+     2. ✅ EPIC-002 - Volltextsuche (epic.md vorhanden)
+     3. ✅ EPIC-003 - API Integration (epic.md vorhanden)
+     ```
+
+b) **User-Auswahl**
+   Frage:
+   ```
+   Wie möchten Sie vorgehen?
+   1. Ein spezifisches Epic auswählen (sequenziell)
+   2. Alle Epics auf einmal (parallel - schneller!)
+   3. Mehrere ausgewählte Epics (parallel)
+   ```
+
+### 2. Story-Planungserstellung
+
+**Für jedes gewählte Epic:**
+
+a) **Epic analysieren**
+   - Lies `epic.md`
    - Extrahiere:
      - Umfang (In Scope Items)
      - Akzeptanzkriterien
      - Technische Anforderungen
-     - Geschätzte Anzahl Stories (aus `epics-structure.json`)
+     - Geschätzte Story Points aus `epics-structure.json`
 
-3. **Story-Identifikation**
-   Identifiziere einzelne User Stories basierend auf:
-   - **Funktionale Anforderungen**: Jede größere Funktionalität = Story
-   - **Technische Tasks**: Setup, Konfiguration, Migration = technische Story
-   - **Nicht-funktionale Anforderungen**: Performance, Security = Story
-   - **Story-Größe**: Jede Story sollte in 1-3 Tagen umsetzbar sein
-   - **Unabhängigkeit**: Stories sollten möglichst unabhängig sein
+b) **Story-Planung erstellen**
 
-4. **Story-Planung erstellen**
-   Erstelle erst eine Übersicht: `epics/{epic-folder}/stories-plan.json`
+   Erstelle: `epics/{epic-folder}/stories-plan.json`
    ```json
    {
      "epic_key": "EPIC-001",
      "epic_name": "CMS Migration und Setup",
+     "epic_folder": "epic-001-cms-migration-und-setup",
      "total_stories": 8,
+     "total_story_points": 40,
      "stories": [
        {
          "story_id": "story-01",
          "title": "FirstSpirit CMS Installation und Basis-Konfiguration",
-         "story_type": "technical|feature|bug|spike",
-         "priority": "Critical|High|Medium|Low",
+         "story_type": "technical",
+         "priority": "Critical",
          "estimated_story_points": 5,
          "dependencies": []
        },
@@ -68,97 +96,151 @@ Erstelle detaillierte User Stories basierend auf einem spezifischen Epic und spe
    }
    ```
 
-5. **User-Review der Story-Planung**
-   - Zeige dem User die Story-Liste
-   - Frage ob Anpassungen gewünscht sind
-   - Bei Bedarf: Stories splitten, mergen oder anpassen
+c) **Story-Identifikations-Richtlinien**
+   - **Funktionale Anforderungen**: Jede größere Funktionalität = Story
+   - **Technische Tasks**: Setup, Konfiguration, Migration = technische Story
+   - **Nicht-funktionale Anforderungen**: Performance, Security = Story
+   - **Story-Größe**: 1-3 Tage Arbeit, max 8 SP
+   - **Unabhängigkeit**: Stories sollten möglichst unabhängig sein
 
-6. **Story-Generierung**
-   Für jede Story in der Planung:
+### 3. User-Review der Story-Planung(en)
 
-   a) **Lade Story-Template**
-      - Template: `ticket-templates/story.template.md`
+a) **Zeige Story-Planungen**
+   Für jedes Epic, zeige Tabelle:
+   ```
+   EPIC-001: CMS Migration und Setup
+   Gesamt: 8 Stories, 40 Story Points
 
-   b) **Fülle Frontmatter**
-      ```yaml
-      title: "Story-Titel aus der Planung"
-      story_key: "EPIC-001-S01"
-      epic_key: "EPIC-001"
-      story_points: 5
-      priority: "High"
-      assignee: ""
-      labels: ["cms", "setup", "backend"]
-      ```
+   | Story ID | Titel | Typ | SP | Dependencies |
+   |----------|-------|-----|----|--------------|
+   | story-01 | FirstSpirit Installation | technical | 5 | - |
+   | story-02 | Benutzer-Verwaltung | feature | 3 | story-01 |
+   ...
+   ```
 
-   c) **User Story Formulierung**
-      ```
-      **Als** [Redakteur/Administrator/Endbenutzer/Entwickler]
-      **möchte ich** [konkrete Funktionalität]
-      **damit** [geschäftlicher/technischer Nutzen]
-      ```
-      - Identifiziere die richtige Persona
-      - Formuliere klar und spezifisch
-      - Fokus auf "Warum" nicht nur "Was"
+b) **User-Feedback**
+   - Frage: "Story-Planungen akzeptieren oder anpassen?"
+   - Bei Anpassungen: User kann Stories ändern, splitten, mergen
+   - Aktualisiere stories-plan.json entsprechend
 
-   d) **Beschreibung**
-      - Detaillierte Beschreibung der Implementierung
-      - Technische Details aus Epic und Anforderungsdokument
-      - Kontext und Hintergrundinformationen
+### 4. Parallele Story-Generierung mit Subagents
 
-   e) **Akzeptanzkriterien (Given-When-Then)**
-      - Mindestens 3-5 testbare Kriterien
-      - Format: **Given** [Kontext] **When** [Aktion] **Then** [Ergebnis]
-      - Decken funktionale und nicht-funktionale Anforderungen ab
+**WICHTIG: Starte story-generator Subagents PARALLEL (bei Option B/C)**
 
-   f) **Technische Details**
-      - **Betroffene Komponenten**: Frontend/Backend/API/Datenbank
-      - **Technischer Ansatz**: Wie soll implementiert werden?
-      - **API-Endpoints**: Falls relevant (mit Beispielen)
-      - **Datenmodell-Änderungen**: Falls relevant
+Für jedes Epic:
 
-   g) **Design & UI/UX**
-      - Referenz zu Design-Dokumenten (falls vorhanden)
-      - Beschreibung der Benutzeroberfläche
-      - Interaktionslogik
+a) **Bereite Subagent-Input vor**
 
-   h) **Abhängigkeiten**
-      - Aus `dependencies` in der Story-Planung
-      - Externe Abhängigkeiten (APIs, Systeme)
+   Der Subagent liest direkt die `stories-plan.json` und braucht zusätzlich:
+   - Pfad zum epic.md
+   - Pfad zum Anforderungsdokument
+   - Pfad zum Story-Template
 
-   i) **Test-Strategie**
-      - Unit Tests: Was muss getestet werden?
-      - Integration Tests: Welche Integrationen?
-      - E2E Tests: Welche User-Flows?
-      - Manuelle Tests: Spezifische Test-Szenarien
+b) **Starte story-generator Subagent**
 
-   j) **Subtasks**
-      - Breche Story in 3-8 konkrete Subtasks herunter
-      - Jeder Subtask = 0.5-4 Stunden Arbeit
-      - Beispiele:
-        - "Datenbank-Migration Script erstellen"
-        - "API-Endpoint implementieren"
-        - "Unit Tests schreiben"
-        - "Dokumentation aktualisieren"
+   Nutze Task-Tool:
+   ```
+   Task: story-generator Subagent für {epic_name}
 
-7. **Speichere Story**
-   - Datei: `epics/{epic-folder}/story-{XX}.md`
-   - XX = fortlaufende Nummer (01, 02, 03, ...)
-   - Encoding: UTF-8
+   Prompt:
+   "Generiere alle User Stories für Epic {epic_key} basierend auf:
+   - Story-Planung: epics/{epic_folder}/stories-plan.json
+   - Epic: epics/{epic_folder}/epic.md
+   - Requirements: Anforderungen/Website-Relaunch.md
+   - Template: ticket-templates/story.template.md
 
-8. **Batch-Verarbeitung**
-   - Bei vielen Stories (>10): Verarbeite in Batches von 5 Stories
-   - Zeige Fortschritt: "Story 5/15 erstellt..."
-   - Nach jedem Batch: User fragen ob weitermachen
+   Erstelle alle {story_count} Stories gemäß deiner Instruktionen.
 
-9. **Aktualisiere Epic**
-   Nach Story-Erstellung:
-   - Füge am Ende von `epic.md` eine Liste aller Stories hinzu:
+   Stelle sicher dass:
+   - Alle Stories dem Story-Template folgen
+   - Als-Möchte-Damit Format verwendet wird
+   - Akzeptanzkriterien Given-When-Then Format haben
+   - Keine Halluzinationen vorkommen
+   - epic.md am Ende mit Story-Liste aktualisiert wird
+
+   Gib am Ende eine Zusammenfassung zurück."
+
+   Subagent: story-generator
+   ```
+
+c) **Parallele Ausführung (bei mehreren Epics)**
+   - Starte ALLE story-generator Subagents in EINER Nachricht
+   - Beispiel: 5 Epics → 5 parallele Task-Aufrufe
+   - Jeder Subagent arbeitet unabhängig an seinem Epic
+
+### 5. Sammle Ergebnisse
+
+Nachdem alle story-generator Subagents fertig sind:
+
+a) **Validiere Story-Dateien**
+   - Prüfe dass alle stories-plan.json umgesetzt wurden
+   - Für jedes Epic:
+     - Zähle erstellte story-XX.md Dateien
+     - Vergleiche mit geplanter Anzahl
+     - Liste fehlende oder fehlgeschlagene Stories
+
+b) **Erstelle Übersicht**
+   Zeige Zusammenfassung pro Epic:
+   ```
+   ✅ EPIC-001: CMS Migration
+      Stories: 8/8 erstellt (40 SP)
+      ✓ story-01.md bis story-08.md
+
+   ✅ EPIC-002: Volltextsuche
+      Stories: 5/5 erstellt (25 SP)
+      ✓ story-01.md bis story-05.md
+
+   ⚠️  EPIC-003: API Integration
+      Stories: 5/6 erstellt (22/28 SP)
+      ✗ story-04.md fehlt
+   ```
+
+c) **Prüfe Epic-Updates**
+   - Validiere dass jedes epic.md mit Story-Liste aktualisiert wurde
+   - Format sollte sein:
      ```markdown
      ## Stories
 
-     - [EPIC-001-S01](./story-01.md) - FirstSpirit Installation und Konfiguration (5 SP)
-     - [EPIC-001-S02](./story-02.md) - Benutzer- und Rechteverwaltung (3 SP)
+     - [EPIC-001-S01](./story-01.md) - FirstSpirit Installation (5 SP)
+     - [EPIC-001-S02](./story-02.md) - Benutzer-Verwaltung (3 SP)
+     ...
+
+     **Gesamt Story Points:** 40
+     **Anzahl Stories:** 8
      ```
+
+### 6. Zusammenfassung für User
+
+Zeige Gesamt-Ergebnis:
+```
+✅ STORY-GENERIERUNG ABGESCHLOSSEN
+
+📊 Übersicht:
+   Epics verarbeitet: {count}
+   Stories erstellt: {total_count}
+   Gesamt Story Points: {total_sp}
+
+📁 Epic-Details:
+   {Liste aller Epics mit Story-Counts}
+
+{Falls Fehler aufgetreten:}
+⚠️  Probleme: {problem_count}
+   {Liste der Probleme}
+
+Nächster Schritt: /06-validiere-epics-und-stories
+```
+
+### 7. Performance-Metriken
+
+Bei paralleler Ausführung, zeige Performance-Gewinn:
+```
+⚡ Parallelität genutzt:
+   {count} Epics parallel verarbeitet
+   Gesamt Stories: {total_stories}
+   Geschätzte Zeit sequenziell: ~{seq_time} Minuten
+   Tatsächliche Zeit parallel: ~{parallel_time} Minuten
+   Zeitersparnis: ~{savings}%
+```
 
 ## Story-Größenrichtlinien
 - **Small (1-3 SP)**: Einfache Features, Konfiguration, kleinere Änderungen

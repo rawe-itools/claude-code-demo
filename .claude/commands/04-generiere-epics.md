@@ -10,91 +10,163 @@ Erstelle vollständige Epic-Dateien basierend auf der Epic-Struktur und dem Anfo
 - Original-Anforderungsdokument ist bekannt
 
 ## Kontext-Engineering
-**KRITISCH für große Dokumente:**
-1. Arbeite Epic-für-Epic (NICHT alle auf einmal)
-2. Nutze `epics-structure.json` als Basis
-3. Lies NUR die relevanten Abschnitte des Anforderungsdokuments für das aktuelle Epic
-4. Nutze die `related_sections` Information aus der Cluster-Analyse
+**PARALLELE VERARBEITUNG mit Subagents:**
+- Nutze den `epic-generator` Subagent für JEDES Epic
+- Starte ALLE Subagents PARALLEL (Fork + Gather Pattern)
+- Jeder Subagent arbeitet unabhängig mit eigenem Context
+- Maximale Performance durch Parallelität
 
 ## Aufgabe
 
-1. **Initialisierung**
+### 1. Initialisierung
+
+a) **Lade Epic-Struktur**
    - Lies `epics-structure.json`
+   - Lies `epics-clusters.json` (für related_sections)
+   - Validiere dass beide Dateien existieren
+
+b) **Vorbereitung**
    - Erstelle Haupt-Ordner `epics/` falls nicht vorhanden
-   - Lade Epic-Template: `ticket-templates/epic.template.md`
+   - Zähle Anzahl der zu erstellenden Epics
+   - Zeige User Übersicht:
+     ```
+     Gefundene Epics zur Generierung: {count}
+     1. EPIC-001 - CMS Migration und Setup
+     2. EPIC-002 - Volltextsuche Implementation
+     ...
+     ```
 
-2. **Iteriere über Epics**
-   Für jedes Epic in `epics-structure.json`:
+c) **User-Bestätigung**
+   - Frage: "Alle {count} Epics parallel generieren?"
+   - Optional: User kann spezifische Epics auswählen
 
-   a) **Erstelle Epic-Ordner**
-      - Name: Nutze `sanitized_folder_name` aus der Struktur
-      - Pfad: `epics/{sanitized_folder_name}/`
+### 2. Parallele Epic-Generierung mit Subagents
 
-   b) **Lade relevante Anforderungen**
-      - Nutze `related_sections` um zu wissen, welche Dokumentabschnitte relevant sind
-      - Lies NUR diese Abschnitte aus dem Original-Anforderungsdokument
-      - Extrahiere relevante Details, Anforderungen, technische Specs
+**WICHTIG: Starte ALLE epic-generator Subagents PARALLEL**
 
-   c) **Generiere Epic-Beschreibung**
-      Fülle das Epic-Template mit:
-      - **Frontmatter:**
-        - `title`: Epic-Name aus der Struktur
-        - `epic_key`: Epic-ID (z.B. "EPIC-001")
-        - `priority`: Aus der Struktur
-        - `labels`: Aus der Struktur
+Für jedes Epic in `epics-structure.json`:
 
-      - **Übersicht:**
-        - Kurze Zusammenfassung (2-3 Sätze) was erreicht werden soll
-        - Referenz zu Original-Anforderungen
+a) **Erstelle Epic-Ordner**
+   - Pfad: `epics/{sanitized_folder_name}/`
+   - Erstelle Ordner BEVOR Subagent startet
 
-      - **Geschäftlicher Wert:**
-        - Warum ist dieses Epic wichtig?
-        - Welches Problem wird gelöst?
-        - Welcher Nutzen entsteht?
+b) **Bereite Subagent-Input vor**
 
-      - **Umfang:**
-        - In Scope: Detaillierte Liste basierend auf `key_requirements`
-        - Out of Scope: Explizite Abgrenzung
+   Erstelle eine JSON-Datei pro Epic: `epics/{epic_folder}/.epic-input.json`
+   ```json
+   {
+     "epic_id": "EPIC-001",
+     "epic_name": "CMS Migration und Setup",
+     "sanitized_folder_name": "epic-001-cms-migration-und-setup",
+     "priority": "Critical",
+     "estimated_story_points": 40,
+     "labels": ["cms", "migration", "backend"],
+     "related_sections": ["2. Content Management System", "2.1 CMS-Migration"],
+     "dependencies": ["EPIC-002"],
+     "key_requirements": ["FirstSpirit Installation", "Redaktionelle Module", "Workflow-Management"],
+     "requirements_document_path": "Anforderungen/Website-Relaunch.md",
+     "epic_template_path": "ticket-templates/epic.template.md",
+     "output_path": "epics/epic-001-cms-migration-und-setup/epic.md"
+   }
+   ```
 
-      - **Akzeptanzkriterien:**
-        - Messbare, testbare Kriterien
-        - Mindestens 3-5 Kriterien pro Epic
+c) **Starte epic-generator Subagent**
 
-      - **Abhängigkeiten:**
-        - Technische Abhängigkeiten aus `dependencies` in der Struktur
-        - Externe System-Abhängigkeiten aus Anforderungen
+   Nutze das Task-Tool um den Subagent zu starten:
+   ```
+   Task: epic-generator Subagent für {epic_name}
 
-      - **Technische Anforderungen:**
-        - Relevante technische Details aus dem Anforderungsdokument
-        - Architektur-Entscheidungen
-        - Performance-Anforderungen
-        - Sicherheits-Anforderungen
+   Prompt:
+   "Generiere ein vollständiges Epic basierend auf der Konfiguration in: epics/{epic_folder}/.epic-input.json
 
-      - **Risikoanalyse:**
-        - 3-5 relevante Risiken identifizieren
-        - Wahrscheinlichkeit und Impact bewerten
-        - Mitigation-Strategien vorschlagen
+   Lies die Input-Datei und generiere das Epic gemäß deiner Instruktionen.
 
-      - **Schätzung:**
-        - Komplexität aus Cluster-Analyse übernehmen
-        - Story Points aus `estimated_story_points`
-        - Geschätzte Dauer in Sprints berechnen (z.B. 20 SP = 2 Sprints)
+   Stelle sicher dass:
+   - Alle Informationen aus dem Anforderungsdokument kommen (keine Halluzinationen)
+   - Das Template vollständig ausgefüllt ist
+   - Die Datei als epic.md im Epic-Ordner gespeichert wird
 
-   d) **Speichere Epic**
-      - Datei: `epics/{sanitized_folder_name}/epic.md`
-      - Encoding: UTF-8
-      - Format: Markdown mit YAML Frontmatter
+   Gib am Ende eine kurze Zusammenfassung zurück."
 
-3. **Batch-Verarbeitung**
-   - Verarbeite maximal 3-5 Epics pro Durchlauf
-   - Bei mehr Epics: Frage User ob weitermachen oder pausieren
-   - Zeige Fortschritt: "Epic 3/10 erstellt..."
+   Subagent: epic-generator
+   ```
 
-4. **Zusammenfassung**
-   Nach Fertigstellung aller Epics:
-   - Liste alle erstellten Epic-Ordner auf
-   - Zeige Pfade zu den epic.md Dateien
-   - Erstelle `epics/README.md` mit Übersicht aller Epics
+d) **Parallele Ausführung**
+   - Starte ALLE Subagents in EINER Nachricht (parallel)
+   - Nicht sequenziell - maximale Parallelität
+   - Beispiel: Bei 10 Epics → 10 parallele Task-Aufrufe in einer Message
+
+### 3. Sammle Ergebnisse
+
+Nachdem alle Subagents fertig sind:
+
+a) **Validiere Epic-Dateien**
+   - Prüfe dass jeder Subagent seine epic.md erstellt hat
+   - Liste erfolgreiche und fehlgeschlagene Generierungen
+
+b) **Erstelle epics/README.md**
+   ```markdown
+   # Generated Epics
+
+   **Generiert am:** {date}
+   **Anzahl Epics:** {count}
+
+   ## Epic-Übersicht
+
+   | Epic ID | Epic Name | Priority | Story Points | Status |
+   |---------|-----------|----------|--------------|--------|
+   | EPIC-001 | [CMS Migration](./epic-001-cms-migration-und-setup/epic.md) | Critical | 40 | ✅ |
+   | EPIC-002 | [Volltextsuche](./epic-002-volltextsuche/epic.md) | High | 25 | ✅ |
+   ...
+
+   ## Phasen-Übersicht
+
+   ### Phase 1: Foundation
+   - EPIC-001 - CMS Migration (40 SP)
+   - EPIC-002 - Infrastruktur Setup (20 SP)
+
+   ### Phase 2: Core Features
+   - EPIC-003 - Volltextsuche (25 SP)
+   ...
+
+   **Gesamt Story Points:** {total}
+   ```
+
+c) **Cleanup**
+   - Lösche `.epic-input.json` Dateien (optional, oder behalten für Dokumentation)
+
+### 4. Zusammenfassung für User
+
+Zeige Ergebnis:
+```
+✅ EPIC-GENERIERUNG ABGESCHLOSSEN
+
+📊 Übersicht:
+   Epics erstellt: {success_count}/{total_count}
+   Gesamt Story Points: {total_sp}
+
+📁 Epics-Verzeichnis: epics/
+📄 Übersicht: epics/README.md
+
+{Liste der erstellten Epics mit Links}
+
+{Falls Fehler aufgetreten:}
+⚠️  Fehlgeschlagen: {failed_count}
+   - {epic_name}: {error_message}
+
+Nächster Schritt: /05-generiere-stories
+```
+
+### 5. Performance-Metriken
+
+Zeige Performance-Gewinn durch Parallelität:
+```
+⚡ Parallelität genutzt:
+   {count} Epics parallel generiert
+   Geschätzte Zeit sequenziell: ~{seq_time} Minuten
+   Tatsächliche Zeit parallel: ~{parallel_time} Minuten
+   Zeitersparnis: ~{savings}%
+```
 
 ## Epic-Ordner Struktur (Ziel)
 ```
