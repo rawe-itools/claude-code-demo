@@ -44,7 +44,7 @@ Typische Anwendungsfälle:
 
 - [ ] EPIC-002 - FirstSpirit CMS Setup & Konfiguration muss abgeschlossen sein
 - [ ] Design-Vorgaben für Produkt-Module müssen vorliegen
-- [ ] EPIC-006 - API-Integration für Produktdetails (technische Daten aus PIM/ERP) läuft parallel
+- [ ] EPIC-011 - API-Integration Produktdaten (technische Daten aus PIM/ERP) läuft parallel
 - [ ] Produktkatalog-Struktur muss in FirstSpirit definiert sein
 
 ## Offene Punkte für Development Team

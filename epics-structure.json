@@ -73,8 +73,8 @@
       "cluster_source": "cluster-02",
       "description": "Entwicklung aller redaktionellen Content-Module (Text, Media, Strukturell, Interaktiv, Produkt)",
       "priority": "Critical",
-      "estimated_story_points": 55,
-      "estimated_stories": 15,
+      "estimated_story_points": 57,
+      "estimated_stories": 9,
       "dependencies": ["EPIC-002"],
       "phase": "phase_2_core",
       "labels": ["cms", "templates", "modules", "content"]

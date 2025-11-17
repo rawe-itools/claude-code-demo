@@ -49,7 +49,7 @@ Typische Formular-Typen (siehe Abschnitt 6.2):
 
 - [ ] EPIC-002 - FirstSpirit CMS Setup & Konfiguration muss abgeschlossen sein
 - [ ] Design-Vorgaben für Formular-Felder, Buttons und Fehlermeldungen müssen vorliegen
-- [ ] EPIC-007 - Formular-Backend (E-Mail-Versand, Datenverarbeitung) muss parallel entwickelt werden
+- [ ] EPIC-006 - Formulare & Interaktionen (Backend-Verarbeitung) läuft parallel
 - [ ] Spam-Schutz-Lösung (reCAPTCHA oder Alternative) muss evaluiert sein
 - [ ] DSGVO-konforme Datenspeicherung muss geklärt sein
 

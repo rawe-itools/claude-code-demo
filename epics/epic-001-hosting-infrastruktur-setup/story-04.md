@@ -90,9 +90,9 @@ Einrichtung und Messung einer Service Level Agreement (SLA) für Website-Verfüg
 **Kritische Services für Verfügbarkeits-Messung:**
 - Website-Frontend (alle öffentlichen Seiten)
 - FirstSpirit CMS (für Redakteure)
-- Produktkatalog (API-Integration aus EPIC-002)
-- Kontaktformulare (aus EPIC-003)
-- Volltextsuche (aus EPIC-004)
+- Produktkatalog (API-Integration aus EPIC-011)
+- Kontaktformulare (aus EPIC-006)
+- Volltextsuche (aus EPIC-012)
 
 **SLA-Berechnung:**
 - Geplante Wartungsfenster müssen definiert und kommuniziert werden

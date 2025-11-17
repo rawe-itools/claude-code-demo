@@ -61,7 +61,7 @@ Sicherstellung der DSGVO-Konformität (Datenschutz-Grundverordnung) für die Hos
 - [x] [EPIC-001-S03](./story-03.md) - Backups müssen DSGVO-konform sein
 - [x] [EPIC-001-S05](./story-05.md) - DDoS-Schutz ist Sicherheitsmaßnahme
 - [x] [EPIC-001-S06](./story-06.md) - WAF ist Sicherheitsmaßnahme
-- [ ] EPIC-003 (Formulare) - Verarbeitet personenbezogene Daten
+- [ ] EPIC-006 (Formulare) - Verarbeitet personenbezogene Daten
 - [ ] Cookie-Consent-Lösung (siehe Abschnitt 5.2) - nicht in diesem Epic
 - [ ] Datenschutzbeauftragter von TechnoMech muss eingebunden werden
 

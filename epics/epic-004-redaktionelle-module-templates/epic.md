@@ -31,10 +31,10 @@ Die redaktionellen Module sind das Herzstück des Content Management Systems und
 
 ### Out of Scope
 - Design-Erstellung (wird von externer Designagentur bereitgestellt)
-- Backend-Logik für Produktdaten-API (siehe EPIC-006)
-- Formular-Verarbeitung und E-Mail-Versand (siehe EPIC-007)
-- Suchfunktionalität (siehe EPIC-005)
-- Content-Migration (siehe EPIC-008)
+- Backend-Logik für Produktdaten-API (siehe EPIC-011)
+- Formular-Verarbeitung und E-Mail-Versand (siehe EPIC-006)
+- Suchfunktionalität (siehe EPIC-012)
+- Content-Migration (siehe EPIC-009)
 
 ## Akzeptanzkriterien (High-Level)
 
@@ -70,8 +70,8 @@ Die redaktionellen Module sind das Herzstück des Content Management Systems und
 
 ## Schätzung
 
-- Story Points (gesamt): 55
-- Anzahl Stories (geschätzt): 9 Stories
+- Story Points (gesamt): 57
+- Anzahl Stories: 9
 
 ## Risikoanalyse
 

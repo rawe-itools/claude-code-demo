@@ -85,10 +85,10 @@ Die Backup-Strategie ist essentiell für Business Continuity und Disaster Recove
 - "Tägliche Backups mit 30 Tage Aufbewahrung"
 
 **Wichtig für Team:**
-- Content-Migration (EPIC-005) mit ca. 200-250 Seiten und 500-800 Assets muss berücksichtigt werden bei Backup-Größe
+- Content-Migration (EPIC-009) mit ca. 200-250 Seiten und 500-800 Assets muss berücksichtigt werden bei Backup-Größe
 - FirstSpirit CMS-Datenbank muss vollständig gesichert werden
 - Recovery-Test ist kritisch - nicht nur Backup erstellen, sondern auch Recovery testen!
-- Backup-Dokumentation wird für Administrator-Schulung (EPIC-008) benötigt
+- Backup-Dokumentation wird für Administrator-Schulung (EPIC-014) benötigt
 
 **Risiken:**
 - Backup ohne Recovery-Test ist wertlos
