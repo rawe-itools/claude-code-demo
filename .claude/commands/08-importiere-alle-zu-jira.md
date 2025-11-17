@@ -6,7 +6,7 @@ Importiert ALLE Epics parallel zu Jira.
 ## Voraussetzung
 - `/04-generiere-epics` wurde ausgeführt
 - Jira MCP Tool ist konfiguriert
-- IMPORTANT: User hat das Jira Projekt bestätigt
+- **WICHTIG: User hat das Jira Projekt bestätigt**
 
 ## Aufgabe
 
@@ -14,26 +14,48 @@ Importiert ALLE Epics parallel zu Jira.
    - Liste alle Epics
    - Kategorisiere: Bereit | Bereits importiert | Validierungs-Warnings
 
-2. **User-Auswahl**
+2. **User-Approval erforderlich**
+   ```
+   ⚠️  JIRA-IMPORT VORBEREITEN
+
+   Folgende Epics werden importiert:
+   - EPIC-001: CMS Migration (8 Stories, 40 SP)
+   - EPIC-002: Volltextsuche (5 Stories, 25 SP)
+   ...
+
+   Jira Projekt: {project_key}
+   Jira URL: {base_url}
+
+   Gesamt: {epic_count} Epics, {story_count} Stories
+
+   WICHTIG: Dieser Vorgang erstellt {story_count} Tickets in Jira!
+
+   Fortfahren? (ja/nein)
+   ```
+
+   **Ohne User-Bestätigung NICHT fortfahren!**
+
+3. **Nach Approval: User-Auswahl**
    ```
    Was importieren?
    1. Alle bereiten Epics ({count})
-   2. Spezifische Epics
+   2. Spezifische Epics auswählen
    3. Abbrechen
    ```
 
-3. **Starte jira-importer Subagents**
+4. **Starte jira-importer Subagents**
    - PARALLEL: Ein Subagent pro Epic
-   - Batch-Größe: 5-10 Epics
+   - **Batch-Größe: Maximal 4 Epics**
    - Nutze Task-Tool für jeden Epic
+   - Bei mehr Epics: In Batches aufteilen
 
-4. **Sammle Ergebnisse**
+5. **Sammle Ergebnisse**
    - Erstelle `jira-import-summary.json`
    - Zeige Zusammenfassung:
    ```
    ✅ {count} Epics importiert
    📊 {total_stories} Stories, {total_sp} SP
-   ⏱️ Zeitersparnis: ~{savings}%
+   ⏱️ Batches: {batch_count}
    ```
 
 ## Output

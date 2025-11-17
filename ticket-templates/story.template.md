@@ -4,7 +4,7 @@ story_key: ""
 epic_key: ""
 story_points: 0
 priority: ""
-assignee: ""
+assignee: "[TBD]"
 labels: []
 ---
 
@@ -16,7 +16,7 @@ labels: []
 
 ## Beschreibung
 
-[Detaillierte Beschreibung der Story - Was soll implementiert werden?]
+[Beschreibung der Funktionalität aus Anforderungsdokument - NUR was bereits spezifiziert ist]
 
 ## Akzeptanzkriterien
 
@@ -24,67 +24,36 @@ labels: []
 - [ ] **Given** [Vorbedingung] **When** [Aktion] **Then** [Erwartetes Ergebnis]
 - [ ] **Given** [Vorbedingung] **When** [Aktion] **Then** [Erwartetes Ergebnis]
 
-## Technische Details
-
-### Betroffene Komponenten
-- [Frontend/Backend/API/Datenbank]
-- [Spezifische Module oder Services]
-
-### Technischer Ansatz
-[Beschreibung der technischen Umsetzung, Architektur-Entscheidungen]
-
-### API-Endpoints (falls relevant)
-```
-GET/POST/PUT/DELETE /api/v1/...
-```
-
-### Datenmodell-Änderungen (falls relevant)
-```
-[Tabelle/Collection]
-- Feld 1: Typ
-- Feld 2: Typ
-```
-
-## Design & UI/UX
-
-- Link zu Designs: [Figma/Sketch Link]
-- Mockups: [Beschreibung oder eingebettete Bilder]
-- Interaktionslogik: [Beschreibung]
-
 ## Abhängigkeiten
 
-- [ ] [Story/Task ID] - [Beschreibung]
-- [ ] [Externe Abhängigkeit] - [Beschreibung]
+- [ ] [Story-ID] - [Beschreibung]
 
-## Test-Strategie
+## Offene Punkte für Development Team
 
-### Unit Tests
-- [ ] [Komponente/Funktion zu testen]
-- [ ] [Komponente/Funktion zu testen]
+### Technische Klärung erforderlich
+- [ ] [TBD - Technischer Ansatz muss vom Team definiert werden]
+- [ ] [TBD - API-Design muss spezifiziert werden]
+- [ ] [TBD - Datenmodell muss entworfen werden]
 
-### Integration Tests
-- [ ] [Integrationsszenario]
-- [ ] [Integrationsszenario]
+### Design/UI
+- [ ] [TBD - UI-Design erforderlich]
+- [ ] [TBD - UX-Konzept erforderlich]
 
-### E2E Tests
-- [ ] [User-Flow zu testen]
+### Test-Strategie
+- [ ] [TBD - Test-Approach vom Team zu definieren]
 
-### Manuelles Testing
-- [ ] [Test-Szenario 1]
-- [ ] [Test-Szenario 2]
+## Definition of Ready
 
-## Definition of Done
-
-- [ ] Code implementiert und committed
-- [ ] Unit Tests geschrieben und bestehen
-- [ ] Integration Tests bestehen
-- [ ] Code Review durchgeführt
-- [ ] Dokumentation aktualisiert
-- [ ] Deployment auf Staging erfolgreich
-- [ ] Manuelle Tests durchgeführt
-- [ ] Akzeptanzkriterien erfüllt
-- [ ] Product Owner Abnahme erhalten
+- [ ] Anforderungen aus Anforderungsdokument übernommen
+- [ ] Akzeptanzkriterien definiert (fachlich)
+- [ ] Abhängigkeiten identifiziert
+- [ ] Story Points geschätzt
 
 ## Notizen
 
-[Zusätzliche Informationen, offene Fragen, Diskussionspunkte]
+[Zusätzliche Informationen aus Anforderungsdokument]
+
+---
+
+**WICHTIG:** Diese Story enthält NUR fachliche Anforderungen auf PO-Level.
+Technische Details werden vom Development Team während Sprint Planning/Refinement ergänzt.

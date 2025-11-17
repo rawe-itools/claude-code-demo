@@ -7,55 +7,51 @@ labels: []
 
 ## Übersicht
 
-[Kurze Beschreibung des Epics - Was soll erreicht werden?]
+[Kurze High-Level Beschreibung - Was soll erreicht werden? (2-3 Sätze)]
 
 ## Geschäftlicher Wert
 
-[Welchen Nutzen bringt dieses Epic? Welches Problem wird gelöst?]
+[Warum ist dieses Epic wichtig? Welchen Business-Nutzen bringt es?]
 
 ## Umfang
 
 ### In Scope
-- [Was ist Teil dieses Epics]
-- [Funktionalität 1]
-- [Funktionalität 2]
+- [Hauptfunktionalität 1]
+- [Hauptfunktionalität 2]
+- [Hauptfunktionalität 3]
 
 ### Out of Scope
-- [Was ist explizit nicht Teil dieses Epics]
+- [Was explizit nicht Teil ist]
 
-## Akzeptanzkriterien
+## Akzeptanzkriterien (High-Level)
 
-- [ ] [Kriterium 1]
-- [ ] [Kriterium 2]
-- [ ] [Kriterium 3]
+- [ ] [Fachliches Kriterium 1 - messbar]
+- [ ] [Fachliches Kriterium 2 - messbar]
+- [ ] [Fachliches Kriterium 3 - messbar]
 
 ## Abhängigkeiten
 
-- [Abhängigkeit zu anderen Epics oder Systemen]
-- [Technische Voraussetzungen]
+- [Abhängigkeit zu anderen Epics]
+- [Externe Systemabhängigkeiten]
 
-## Technische Anforderungen
+## Anforderungsreferenz
 
-[Technische Rahmenbedingungen, Architektur-Entscheidungen, API-Anforderungen]
+**Relevante Abschnitte im Anforderungsdokument:**
+- [Abschnitt 1]
+- [Abschnitt 2]
 
-## Risikoanalyse
-
-| Risiko | Wahrscheinlichkeit | Auswirkung | Mitigation |
-|--------|-------------------|------------|------------|
-| [Risiko 1] | Hoch/Mittel/Niedrig | Hoch/Mittel/Niedrig | [Maßnahme] |
+**Hinweis:** Details für Stories müssen aus diesen Abschnitten gelesen werden.
 
 ## Schätzung
 
-- Komplexität: [Hoch/Mittel/Niedrig]
 - Story Points (gesamt): [Schätzung]
-- Geschätzte Dauer: [Wochen/Sprints]
-
-## Stakeholder
-
-- Product Owner: [Name]
-- Tech Lead: [Name]
-- Weitere: [Namen]
+- Anzahl Stories (geschätzt): [X-Y Stories]
 
 ## Notizen
 
-[Zusätzliche Informationen, Links zu Designs, Dokumenten]
+[Wichtige Hinweise, offene Fragen]
+
+---
+
+**WICHTIG:** Dieses Epic ist bewusst High-Level.
+Details werden in den User Stories ausgearbeitet, die direkt aus dem Anforderungsdokument erstellt werden.
